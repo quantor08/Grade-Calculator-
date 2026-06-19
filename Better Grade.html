@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+</head>
+<body>
+
+    <h2>Student Grade Calculator</h2>
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculateResult() {
+            // Collect scores
+            let subject1 = Number(prompt("Enter score for Subject 1:"));
+            let subject2 = Number(prompt("Enter score for Subject 2:"));
+            let subject3 = Number(prompt("Enter score for Subject 3:"));
+            let subject4 = Number(prompt("Enter score for Subject 4:"));
+
+            // Calculate total and average
+            let total = subject1 + subject2 + subject3 + subject4;
+            let average = total / 4;
+
+            let grade;
+            let feedback;
+
+            // Determine grade
+            if (average >= 70) {
+                grade = "A";
+                feedback = "Excellent! You passed.";
+            } else if (average >= 60) {
+                grade = "B";
+                feedback = "Very Good! You passed.";
+            } else if (average >= 50) {
+                grade = "C";
+                feedback = "Good! You passed.";
+            } else if (average >= 45) {
+                grade = "D";
+                feedback = "Fair! You passed.";
+            } else if (average >= 40) {
+                grade = "E";
+                feedback = "Poor! You passed.";
+            } else {
+                grade = "F";
+                feedback = "Failed! Better luck next time.";
+            }
+
+            // Display result
+            document.getElementById("result").innerHTML = `
+                <p><strong>Total Score:</strong> ${total}</p>
+                <p><strong>Average:</strong> ${average.toFixed(2)}%</p>
+                <p><strong>Grade:</strong> ${grade}</p>
+                <p><strong>Feedback:</strong> ${feedback}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
